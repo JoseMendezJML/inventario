@@ -1,8 +1,7 @@
-
 <?php
 
 require_once __DIR__ . '/config/conexion.php';
-require_once __DIR__ . '/src/Validaciones.php';
+require_once __DIR__ . '/src/validaciones.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: index.php');

@@ -1,4 +1,3 @@
-
 <?php
 
 function validarNombreProducto(string $nombre): bool
