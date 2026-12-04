@@ -32,7 +32,7 @@ $estado = $_GET['estado'] ?? '';
 
     <title>INVENTARIO</title>
 
-    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/estilos.css?v=<?= hash_file('sha256', __DIR__ . '/css/estilos.css') ?>">
 
 </head>
 
