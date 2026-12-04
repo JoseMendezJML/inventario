@@ -206,6 +206,27 @@ footer {
     background: var(--azul-oscuro);
 }
 
+.boton-eliminar {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 7px 13px;
+    border: 1px solid var(--rojo);
+    border-radius: 6px;
+    background: var(--blanco);
+    color: var(--rojo);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.boton-eliminar:hover {
+    background: var(--rojo-claro);
+}
+
+.boton-eliminar:focus-visible {
+    outline: 3px solid rgba(180, 35, 24, 0.3);
+    outline-offset: 2px;
+}
+
 .contenedor-editar {
     width: min(500px, 92%);
     margin: 30px auto;
