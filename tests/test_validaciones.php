@@ -25,6 +25,15 @@ $casosCantidad = [
     ["cantidad decimal", "1.5", false]
 ];
 
+// PRUEBAS DEL CAMPO COLOR
+$casosColor = [
+    ["CP01 - color válido: Azul", "Azul", true],
+    ["CP02 - color válido: Rojo", "Rojo", true],
+    ["CP03 - color vacío", "", false],
+    ["CP04 - color no permitido: Morado", "Morado", false],
+    ["CP05 - color numérico", "123", false]
+];
+
 $correctas = 0;
 $fallidas = 0;
 
@@ -63,9 +72,26 @@ foreach ($casosCantidad as [$descripcion, $entrada, $esperado]) {
     }
 }
 
+echo "\n----- PRUEBAS DE COLOR -----\n";
+
+foreach ($casosColor as [$descripcion, $entrada, $esperado]) {
+
+    $obtenido = validarColorProducto($entrada);
+
+    if ($obtenido === $esperado) {
+        echo "PASS - $descripcion\n";
+        $correctas++;
+    } else {
+        echo "FAIL - $descripcion\n";
+        echo " Esperado: " . var_export($esperado, true) . "\n";
+        echo " Obtenido: " . var_export($obtenido, true) . "\n";
+        $fallidas++;
+    }
+}
+
 // RESUMEN GENERAL
 echo "\n------- RESUMEN -------\n";
-echo "Total: " . (count($casosNombre) + count($casosCantidad)) . "\n";
+echo "Total: " . (count($casosNombre) + count($casosCantidad) + count($casosColor)) . "\n";
 echo "Correctas: $correctas\n";
 echo "Fallidas: $fallidas\n";
 

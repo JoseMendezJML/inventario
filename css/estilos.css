@@ -91,7 +91,8 @@ label {
     font-weight: 700;
 }
 
-input {
+input,
+select {
     width: 100%;
     padding: 12px;
     border: 1px solid #aebed0;
@@ -99,7 +100,8 @@ input {
     font: inherit;
 }
 
-input:focus {
+input:focus,
+select:focus {
     border-color: var(--azul-principal);
     outline: 3px solid rgba(20, 87, 166, 0.15);
 }

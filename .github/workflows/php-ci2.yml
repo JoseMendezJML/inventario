@@ -1,4 +1,4 @@
-name: Pruebas automatizadas - Inventario
+name: Pruebas unitarias complementarias - Inventario
 
 on:
   push:
