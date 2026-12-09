@@ -1,12 +1,14 @@
 <?php
 
 require_once __DIR__ . '/config/conexion.php';
+require_once __DIR__ . '/src/validaciones.php';
 
 $consulta = $conexion->query(
     'SELECT
         id,
         nombre,
         cantidad,
+        color,
         fecharegistro
     FROM productos
     ORDER BY id ASC'
@@ -71,7 +73,7 @@ $estado = $_GET['estado'] ?? '';
             </h2>
 
             <p class="descripcion">
-                Escriba el nombre del producto y su cantidad.
+                Escriba el nombre del producto, su cantidad y seleccione un color.
             </p>
 
 
@@ -115,6 +117,14 @@ $estado = $_GET['estado'] ?? '';
 
                 <div class="mensaje error">
                     La cantidad debe ser un número entero mayor que cero.
+                </div>
+
+            <?php endif; ?>
+
+            <?php if ($estado === 'color_invalido'): ?>
+
+                <div class="mensaje error">
+                    Debe seleccionar un color válido para el producto.
                 </div>
 
             <?php endif; ?>
@@ -166,6 +176,23 @@ $estado = $_GET['estado'] ?? '';
                         placeholder="Ejemplo: 10"
                         required
                     >
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="color">
+                        Color
+                    </label>
+
+                    <select id="color" name="color" required>
+                        <option value="" selected>Selecciona un color</option>
+                        <?php foreach (coloresValidosProducto() as $color): ?>
+                            <option value="<?php echo htmlspecialchars($color, ENT_QUOTES, 'UTF-8'); ?>">
+                                <?php echo htmlspecialchars($color, ENT_QUOTES, 'UTF-8'); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
 
                 </div>
 
@@ -223,6 +250,10 @@ $estado = $_GET['estado'] ?? '';
                             </th>
 
                             <th>
+                                Color
+                            </th>
+
+                            <th>
                                 Cantidad
                             </th>
 
@@ -251,7 +282,7 @@ $estado = $_GET['estado'] ?? '';
                             <tr>
 
                                 <td
-                                    colspan="6"
+                                    colspan="7"
                                     class="sin-registros"
                                 >
                                     No hay productos registrados.
@@ -275,13 +306,25 @@ $estado = $_GET['estado'] ?? '';
 
                                 </td>
 
+                                <td>
+
+                                    <?php
+                                    echo htmlspecialchars(
+                                        $producto['nombre']
+                                    );
+                                    ?>
+
+                                </td>
+
 
                                 <td>
 
                                     <?php
 
                                     echo htmlspecialchars(
-                                        $producto['nombre']
+                                        $producto['color'] ?? 'Sin registrar',
+                                        ENT_QUOTES,
+                                        'UTF-8'
                                     );
 
                                     ?>

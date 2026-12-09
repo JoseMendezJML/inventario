@@ -20,3 +20,22 @@ function validarCantidadProducto($cantidad): bool
         ['options' => ['min_range' => 1]]
     ) !== false;
 }
+
+function coloresValidosProducto(): array
+{
+    return [
+        'Azul',
+        'Rojo',
+        'Verde',
+        'Negro',
+        'Blanco',
+        'Amarillo',
+        'Multicolor',
+        'Otro'
+    ];
+}
+
+function validarColorProducto(string $color): bool
+{
+    return in_array(trim($color), coloresValidosProducto(), true);
+}
